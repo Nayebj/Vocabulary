@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary App</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>📚✨ Vocabulary</h1>
+            <p>Aprende. Practica. Domina. 🚀</p>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-header">
+                <h3>IDIOMAS</h3>
+                <button id="addLanguageBtn" class="circle-btn">+</button>
+            </div>
+
+            <ul id="languageList" class="language-list"></ul>
+        </div>
+
+        <div class="quote-box">
+            🌟 La constancia convierte lo difícil en hábito.
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📘</div>
+                <div>
+                    <h3>Total Palabras</h3>
+                    <span id="totalWords">0</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div>
+                    <h3>Dominadas</h3>
+                    <span id="masteredWords">0</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">🔁</div>
+                <div>
+                    <h3>Por Repasar</h3>
+                    <span id="reviewWords">0</span>
+                </div>
+            </div>
+
+            <div class="stat-card goal-card" id="weeklyGoalCard">
+                <div class="stat-icon purple">🎯</div>
+                <div>
+                    <h3>Meta Semanal</h3>
+                    <span id="goalProgress">0 / 0</span>
+
+                    <div class="progress-bar">
+                        <div id="goalBar" class="progress-fill"></div>
+                    </div>
+
+                    <small>Haz clic para configurar</small>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>✏️ Agregar Vocabulario</h2>
+
+            <form id="wordForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Palabra</label>
+                        <input type="text" id="wordInput" placeholder="Ejemplo: rely" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="categoryInput" required>
+                            <option value="Noun">Noun</option>
+                            <option value="Verb">Verb</option>
+                            <option value="Adjective">Adjective</option>
+                            <option value="Adverb">Adverb</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nivel</label>
+                        <select id="levelInput">
+                            <option>A1</option>
+                            <option>A2</option>
+                            <option>B1</option>
+                            <option>B2</option>
+                            <option>C1</option>
+                            <option>C2</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-grid two">
+
+                    <div class="form-group">
+                        <label>Tema</label>
+                        <input type="text" id="topicInput" placeholder="Familia, viajes, trabajo...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Significados</label>
+                        <input type="text" id="meaningInput" placeholder="Escribe un significado y presiona Enter">
+                        <div id="meaningsContainer"></div>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Ejemplos</label>
+                    <textarea id="exampleInput" placeholder="Escribe un ejemplo por línea"></textarea>
+                </div>
+
+                <button type="submit" class="save-btn">GUARDAR PALABRA</button>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-header">
+                <h2>📚 Vocabulario Guardado</h2>
+                <button id="openFlashcardsBtn" class="flashcard-open-btn">FLASHCARDS</button>
+            </div>
+
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="all">Todas las categorías</option>
+                    <option value="Noun">Noun</option>
+                    <option value="Verb">Verb</option>
+                    <option value="Adjective">Adjective</option>
+                    <option value="Adverb">Adverb</option>
+                </select>
+
+                <select id="levelFilter">
+                    <option value="all">Todos los niveles</option>
+                    <option>A1</option>
+                    <option>A2</option>
+                    <option>B1</option>
+                    <option>B2</option>
+                    <option>C1</option>
+                    <option>C2</option>
+                </select>
+            </div>
+
+            <div id="wordList" class="word-grid"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div id="languageModal" class="modal">
+    <div class="modal-box">
+
+        <h2>Nuevo Idioma</h2>
+
+        <input type="text" id="newLanguageInput" placeholder="Ejemplo: English">
+
+        <div class="modal-actions">
+            <button id="saveLanguageBtn">GUARDAR</button>
+            <button id="closeLanguageModal">CANCELAR</button>
+        </div>
+
+    </div>
+</div>
+
+<div id="goalModal" class="modal">
+    <div class="modal-box">
+
+        <h2>🎯 Meta Semanal</h2>
+
+        <p>¿Cuántas palabras quieres aprender esta semana?</p>
+
+        <input type="number" id="goalInput" placeholder="Ejemplo: 50">
+
+        <div class="modal-actions">
+            <button id="saveGoalBtn">GUARDAR</button>
+            <button id="closeGoalModal">CANCELAR</button>
+        </div>
+
+    </div>
+</div>
+
+<div id="editModal" class="modal">
+    <div class="modal-box edit-box">
+
+        <h2>✏️ Editar Palabra</h2>
+
+        <div class="form-group">
+            <label>Palabra</label>
+            <input type="text" id="editWordInput">
+        </div>
+
+        <div class="form-group">
+            <label>Categoría</label>
+            <select id="editCategoryInput">
+                <option value="Noun">Noun</option>
+                <option value="Verb">Verb</option>
+                <option value="Adjective">Adjective</option>
+                <option value="Adverb">Adverb</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nivel</label>
+            <select id="editLevelInput">
+                <option>A1</option>
+                <option>A2</option>
+                <option>B1</option>
+                <option>B2</option>
+                <option>C1</option>
+                <option>C2</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Tema</label>
+            <input type="text" id="editTopicInput">
+        </div>
+
+        <div class="form-group">
+            <label>Significados</label>
+            <textarea id="editMeaningsInput" placeholder="Escribe un significado por línea"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Ejemplos</label>
+            <textarea id="editExamplesInput" placeholder="Escribe un ejemplo por línea"></textarea>
+        </div>
+
+        <div class="modal-actions">
+            <button id="saveEditBtn">GUARDAR CAMBIOS</button>
+            <button id="closeEditModal">CANCELAR</button>
+        </div>
+
+    </div>
+</div>
+
+<div id="flashcardModal" class="modal">
+
+    <div class="flashcard-box">
+
+        <button id="closeFlashcards" class="close-btn">×</button>
+
+        <h2>🎴 Flashcards</h2>
+
+        <span id="cardCounter" class="card-counter">0 / 0</span>
+
+        <div id="flashcard" class="flashcard">
+
+            <div class="flashcard-inner">
+
+                <div class="flashcard-front">
+                    <h1 id="flashcardWord">WORD</h1>
+                    <small>Haz clic para ver el significado</small>
+                </div>
+
+                <div class="flashcard-back">
+                    <p id="flashcardMeaning"></p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="flashcard-actions">
+            <button id="masteredBtn">DOMINADA</button>
+            <button id="reviewBtn">POR REPASAR</button>
+        </div>
+
+        <div class="flashcard-navigation">
+            <button id="prevCard">←</button>
+            <button id="nextCard">→</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
